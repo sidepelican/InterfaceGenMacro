@@ -32,6 +32,10 @@ let package = Package(
                 .product(name: "SwiftSyntaxMacros", package: "swift-syntax"),
             ]
         ),
+        .executableTarget(
+            name: "InterfaceGenPlaying",
+            dependencies: ["InterfaceGen"]
+        ),
         .testTarget(
             name: "InterfaceGenTests",
             dependencies: [

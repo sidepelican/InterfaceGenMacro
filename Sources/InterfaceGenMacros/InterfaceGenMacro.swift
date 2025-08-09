@@ -66,13 +66,7 @@ public struct InterfaceGenMacro: PeerMacro {
         \(raw: body)
         }
         """
-
-        let extensionDecl: DeclSyntax = """
-        extension \(raw: typeName): \(raw: protocolName) {
-        }
-        """
-
-        return [protocolDecl, extensionDecl]
+        return [protocolDecl]
     }
 }
 

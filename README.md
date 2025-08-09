@@ -8,22 +8,20 @@ Swift macros package that generates a protocol exposing only the public interfac
 import InterfaceGen
 
 @InterfaceGen
-struct MyStruct {
+struct MyStruct: MyStructProtocol {
     func foo() -> Int { 42 }     // included
     var bar: String              // included
     private var baz: Int         // excluded
 }
 ```
 
-Generated peers:
+Generated peer:
 
 ```swift
 protocol MyStructProtocol {
     func foo() -> Int
     var bar: String { get set }
 }
-
-extension MyStruct: MyStructProtocol {}
 ```
 
 ## Rules & Features
