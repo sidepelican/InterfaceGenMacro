@@ -1,6 +1,7 @@
 // swift-tools-version: 6.0
-import PackageDescription
+
 import CompilerPluginSupport
+import PackageDescription
 
 let package = Package(
     name: "InterfaceGen",
@@ -8,13 +9,10 @@ let package = Package(
         .macOS(.v13), .iOS(.v16)
     ],
     products: [
-        .library(
-            name: "InterfaceGen",
-            targets: ["InterfaceGen"]
-        )
+        .library(name: "InterfaceGen", targets: ["InterfaceGen"]),
     ],
     dependencies: [
-        .package(url: "https://github.com/apple/swift-syntax.git", from: "600.0.0")
+        .package(url: "https://github.com/apple/swift-syntax.git", from: "600.0.0"),
     ],
     targets: [
         .macro(
@@ -31,14 +29,14 @@ let package = Package(
             name: "InterfaceGen",
             dependencies: [
                 "InterfaceGenMacros",
-                .product(name: "SwiftSyntaxMacros", package: "swift-syntax")
+                .product(name: "SwiftSyntaxMacros", package: "swift-syntax"),
             ]
         ),
         .testTarget(
             name: "InterfaceGenTests",
             dependencies: [
                 "InterfaceGenMacros",
-                .product(name: "SwiftSyntaxMacrosTestSupport", package: "swift-syntax")
+                .product(name: "SwiftSyntaxMacrosTestSupport", package: "swift-syntax"),
             ]
         )
     ]
